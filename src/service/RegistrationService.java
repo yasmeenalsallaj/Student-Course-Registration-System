@@ -30,11 +30,15 @@ public class RegistrationService {
 
     /**
      * Throws RegistrationException with a clear message at the first failing check,
-     * in this order: seats, already registered, credit limit, prerequisites, time conflict.
+     * in this order: completed, seats, already registered, credit limit, prerequisites,
+     * time conflict.
      */
     public void checkEligibility(Student student, Course course) throws RegistrationException {
         if (student == null || course == null) {
             throw new RegistrationException("Student and course are required.");
+        }
+        if (student.hasCompleted(course.getCode())) {
+            throw new RegistrationException("Student already completed " + course.getCode() + ".");
         }
         // a. seats
         if (!course.hasFreeSeat()) {
